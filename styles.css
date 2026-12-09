@@ -250,6 +250,8 @@ body {
   margin: 0.6rem 0 0.7rem;
 }
 .news-card p { color: var(--ink-dim); font-size: 0.95rem; }
+.news-card p a { color: var(--gold-bright); text-decoration: underline; text-underline-offset: 2px; }
+.news-card p a:hover { color: var(--gold); }
 
 /* Stores */
 .store-grid {
