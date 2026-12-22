@@ -1,0 +1,60 @@
+/* ===== Zerathia coming soon page. Colours and nav come from styles.css. ===== */
+.soon {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.soon-film, .soon-shade { position: fixed; inset: 0; width: 100%; height: 100%; }
+.soon-film { object-fit: cover; background: var(--bg); }
+/* Dark where the words are, clear over the character in the middle. */
+.soon-shade {
+  background:
+    linear-gradient(to top, rgba(18,20,26,0.94) 0%, rgba(18,20,26,0.6) 30%, rgba(18,20,26,0) 58%),
+    linear-gradient(75deg, rgba(18,20,26,0.7) 0%, rgba(18,20,26,0) 48%);
+}
+.soon-back { color: var(--ink); text-decoration: none; font-size: 0.92rem; font-weight: 500; padding: 0.4rem 0; }
+.soon-back:hover { color: var(--gold-bright); }
+
+.soon-text {
+  position: relative;
+  padding: 7rem 6% 4.5rem;
+  max-width: calc(560px + 6%);
+  text-shadow: 0 1px 10px rgba(0,0,0,0.8);
+}
+.soon-text h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 7.5vw, 5.6rem);
+  line-height: 1.05;
+}
+.soon-when {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  color: var(--gold-bright);
+  margin: 0.2rem 0 0.9rem;
+}
+
+.soon-pause {
+  position: fixed;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  padding: 0.6rem 1rem;
+  background: rgba(18,20,26,0.7);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  font: 500 0.85rem var(--font-body);
+  cursor: pointer;
+}
+.soon-pause[hidden] { display: none; }
+.soon-pause:hover { border-color: var(--gold); color: var(--gold-bright); }
+
+@media (max-width: 860px) {
+  .soon-text { padding-bottom: 5.5rem; }
+}
+@media (max-width: 420px) {
+  .soon .nav { padding: 0.8rem 1.1rem; }
+  .soon .brand-name { font-size: 0.85rem; letter-spacing: 0.12em; }
+}
