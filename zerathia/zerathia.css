@@ -1,4 +1,4 @@
-/* ===== Zerathia coming soon page. Colours and nav come from styles.css. ===== */
+/* ===== Zerathia page. Colours and nav come from styles.css. ===== */
 .soon {
   min-height: 100vh;
   min-height: 100svh;
@@ -27,14 +27,10 @@
   font-family: var(--font-display);
   font-size: clamp(2.9rem, 7.5vw, 5.6rem);
   line-height: 1.05;
+  margin-bottom: 0.6rem;
 }
-.soon-when {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.4rem, 3vw, 2.1rem);
-  color: var(--gold-bright);
-  margin: 0.2rem 0 0.9rem;
-}
+.soon-text .btn { margin: 1.2rem 0 0.8rem; text-shadow: none; }
+.soon-note { font-size: 0.9rem; }
 
 .soon-pause {
   position: fixed;
