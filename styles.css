@@ -104,6 +104,25 @@ body {
   position: absolute; inset: 0;
   background: linear-gradient(105deg, rgba(18,20,26,0.92) 0%, rgba(18,20,26,0.55) 45%, rgba(18,20,26,0.15) 100%);
 }
+/* Art that is not a wide picture stands on the right, beside the text */
+.slide-side { background: var(--bg-alt); }
+.slide-ember .slide-bg {
+  left: 26%;
+  background-position: left center;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%);
+  mask-image: linear-gradient(90deg, transparent, #000 40%);
+}
+.slide-wiki .slide-bg {
+  inset: 50% 7% auto auto;
+  width: 42%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  transform: translateY(-50%);
+}
+.slide-wiki.active .slide-bg { transform: translateY(-50%); }
+.slide-side .slide-overlay { background: none; }
+.slide-side .slide-content { max-width: min(620px, 42%); }
 .slide-content {
   position: absolute;
   left: 6%;
@@ -426,6 +445,7 @@ body {
   outline: none;
   border-color: var(--gold);
 }
+.contact-form input, .contact-form select, .contact-form textarea { width: 100%; min-width: 0; }
 .contact-form textarea { resize: vertical; }
 .contact-form button { justify-self: start; border: none; cursor: pointer; }
 .contact-aside {
@@ -468,10 +488,14 @@ body {
   margin: 0 auto 2rem;
 }
 .footer p { color: var(--ink-dim); font-size: 0.9rem; margin-top: 0.6rem; }
-.footer-links { display: flex; gap: 1.6rem; align-items: flex-start; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 1.6rem; align-items: flex-start; }
 .footer-links a { color: var(--ink-dim); text-decoration: none; font-size: 0.92rem; }
 .footer-links a:hover { color: var(--gold-bright); }
 .footer-copy { text-align: center; font-size: 0.8rem; color: #6b675e; }
+
+@media (min-width: 861px) {
+  .news-grid { grid-template-columns: 1fr 1fr; }
+}
 
 /* Responsive */
 @media (max-width: 860px) {
@@ -487,12 +511,18 @@ body {
   }
   .nav-links.open { display: flex; }
   .nav-burger { display: block; }
-  .game-wrap { grid-template-columns: 1fr; }
+  .game-wrap, .contact-wrap { grid-template-columns: minmax(0, 1fr); }
   .slide-content { left: 5%; right: 5%; bottom: 14%; }
+  .slide-side .slide-content { max-width: none; }
+  .slide-ember .slide-bg { inset: 60px 0 40%; background-position: 48% center; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+  .slide-wiki .slide-bg { inset: 84px 5% auto; width: auto; transform: none; }
+  .slide-wiki.active .slide-bg { transform: none; }
   .slide-nav { width: 42px; height: 42px; font-size: 1rem; }
   .book-card img { aspect-ratio: 16 / 9; }
 }
 @media (max-width: 600px) {
+  /* Beside the dots, so they never cover a slide's text */
+  .slide-nav { top: auto; bottom: 0.7rem; transform: none; }
   /* Short enough to sit below the slide arrows; the section lower down has the rest */
   .slide-audbuk .slide-content { bottom: 64px; }
   .slide-audbuk .slide-kicker,
